@@ -18,7 +18,7 @@ namespace ShopifySharp.Tests
 
         Because of = () =>
         {
-            _Result = _Service.CreateAsync(CustomerCreation.ValidCustomer, null).Await().AsTask.Result;
+            _Result = _Service.CreateAsync(CustomerCreation.CreateValidCustomer(), null).Await().AsTask.Result;
         };
 
         It should_create_a_customer = () =>
@@ -28,7 +28,7 @@ namespace ShopifySharp.Tests
 
         Cleanup after = () =>
         {
-
+            _Service.DeleteAsync(_Result.Id.Value).Await();
         };
 
         static ShopifyCustomerService _Service;
