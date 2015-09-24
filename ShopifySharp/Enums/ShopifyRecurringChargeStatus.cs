@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 
 namespace ShopifySharp.Enums
 {
+    // TODO: Merge this enum with ShopifyChargeStatus in v2.0
+
     /// <summary>
     /// An enum that indicates the status of a <see cref="ShopifyRecurringCharge"/> object.
     /// </summary>

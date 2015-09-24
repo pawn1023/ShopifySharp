@@ -68,7 +68,7 @@ namespace ShopifySharp
         /// <summary>
         /// The status of the charged.
         /// </summary>
-        [JsonProperty("status"), JsonConverter(typeof(ShopifyRecurringChargeConverter))]
+        [JsonProperty("status"), JsonConverter(typeof(ShopifyChargeConverter))]
         public ShopifyRecurringChargeStatus Status { get; set; } = ShopifyRecurringChargeStatus.Pending;
 
         /// <summary>

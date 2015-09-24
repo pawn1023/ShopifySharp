@@ -9,6 +9,8 @@ using ShopifySharp.Enums;
 
 namespace ShopifySharp.Converters
 {
+    // TODO: Merge this converter with ShopifyChargeConverter in v2.0
+
     /// <summary>
     /// A custom enum converter for <see cref="ShopifyRecurringChargeStatus"/> enums which sets the default value 
     /// to <see cref="ShopifyRecurringChargeStatus.Unknown"/> when the value is null or does not exist.
