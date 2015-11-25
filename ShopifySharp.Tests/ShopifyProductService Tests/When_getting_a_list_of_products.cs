@@ -16,28 +16,38 @@ namespace ShopifySharp.Tests.Product
         {
             Service = new ShopifyProductService(Utils.MyShopifyUrl, Utils.AccessToken);
 
-            ProductId = Service.CreateAsync(ProductCreation.CreateValidProducts(), new ShopifyProductCreateOptions() { Published = false }).Await().AsTask.Result.Id.Value;
+            for (var i = 0; i < 3; i++)
+            {
+                var product = Service.CreateAsync(ProductCreation.CreateValidProducts(), new ShopifyProductCreateOptions()
+                {
+                    Published = false
+                }).Await().AsTask.Result;
+
+                ProductIds.Add(product.Id.Value);
+            }
         };
 
         Because of = () =>
         {
-            Products = Service.ListAsync(new ShopifyProductFilterOptions() { Ids = new[] { ProductId } }).Await().AsTask.Result;
+            Products = Service.ListAsync().Await().AsTask.Result;
         };
 
-        It should_retrieve_a_list_of_products = () => Products.Count().ShouldBeGreaterThanOrEqualTo(1);
-
-        It should_retrieve_a_list_of_products_with_the_correct_id = () => Products.Any(p => p.Id == ProductId);
+        It should_list_products = () =>
+        {
+            Products.Count().ShouldBeGreaterThanOrEqualTo(ProductIds.Count);
+        };
 
         Cleanup after = () =>
         {
-            if (Products != null)
+            foreach (var id in ProductIds)
             {
-                Service.DeleteAsync(ProductId).Await();
+                Service.DeleteAsync(id).Await();
             }
         };
 
         static ShopifyProductService Service;
-        static long ProductId;
+
+        static List<long> ProductIds = new List<long>();
 
         static IEnumerable<ShopifyProduct> Products;
     }
