@@ -20,7 +20,7 @@ namespace ShopifySharp.Tests.ShopifyEventService_Tests
         
         It should_list_events = () =>
         {
-            Events.ShouldNotBeEmpty();
+            Events.ShouldNotBeNull();
             Events.Count().ShouldBeGreaterThanOrEqualTo(1);
         };
 
