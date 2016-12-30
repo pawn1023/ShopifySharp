@@ -21,9 +21,9 @@ namespace ShopifySharp.Tests.ShopifyException_Tests
             try
             {
                 // Reach the rate limit of 40 requests per second
-                var tasks = Enumerable.Range(0, 100)
+                var tasks = Enumerable.Range(0, 45)
                                       .Select(_ => Service.ListAsync(new ShopifyEventListFilter { Limit = 1 }));
-                var result = Task.WhenAll(tasks).Await().AsTask.Result;
+                Results = Task.WhenAll(tasks).Await().AsTask.Result;
             }
             catch (Exception e)
             {
@@ -34,6 +34,7 @@ namespace ShopifySharp.Tests.ShopifyException_Tests
         It should_not_throw_a_rate_limit_exception = () =>
         {
             Ex.ShouldBeNull();
+            Results.Count().ShouldEqual(45);
         };
 
         Cleanup after = () =>
@@ -42,5 +43,6 @@ namespace ShopifySharp.Tests.ShopifyException_Tests
 
         static ShopifyEventService Service = new ShopifyEventService(Utils.MyShopifyUrl, Utils.AccessToken);
         static Exception Ex;
+        static IEnumerable<ShopifyEvent>[] Results;
     }
 }
