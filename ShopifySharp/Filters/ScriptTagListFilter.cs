@@ -8,7 +8,7 @@ namespace ShopifySharp.Filters
     public class ScriptTagListFilter : ListFilter
     {
         /// <summary>
-        /// Returns only those with the given src value.
+        /// Restricts results to those with the given src value.
         /// </summary>
         [JsonProperty("src")]
         public string Src { get; set; }
