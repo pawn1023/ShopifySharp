@@ -31,31 +31,4 @@ public class ShopifyUnsupportedTypeDeserializationException(
             "This typically indicates a Shopify API version mismatch or missing polymorphic configuration " +
             "attributes (e.g., [JsonDerivedType]/[JsonPolymorphic]) on a custom return type.";
     }
-
-    internal static Type? TryGetOffendingTypeFromMessage(NotSupportedException exn)
-    {
-        var message = exn.Message;
-        // Look for `Type 'Namespace.InterfaceName'`
-        var start = message.IndexOf("Type '", StringComparison.Ordinal);
-
-        if (start < 0)
-            return null;
-
-        start += "Type '".Length;
-        var end = message.IndexOf('\'', start);
-
-        if (end < 0)
-            return null;
-
-        var typeName = message.Substring(start, end - start);
-
-        try
-        {
-            return Type.GetType(typeName, throwOnError: false);
-        }
-        catch
-        {
-            return null;
-        }
-    }
 }
